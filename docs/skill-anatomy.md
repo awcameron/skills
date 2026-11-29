@@ -25,9 +25,9 @@ skills/
   `format-docs`).
 - `evals/evals.json` -- skill-creator-format eval cases, run through the skill-creator plugin;
   `claude plugin eval` doesn't read them. Present on `create-tdd`, `doc-fact-check`, `format-docs`,
-  `fullstack-feature-slice`, `review-code`, `ts-best-practices`, and `write-tests`. The other eight
-  skills (`choose-subagent`, `create-pr`, `diagnose-bug`, `fix-bug`, `rollout-compatibility`,
-  `terse-reports`, `upgrade-dependency`, `zero-trust-architecture`) have `claude plugin eval`
+  `fullstack-feature-slice`, `review-code`, `ts-best-practices`, and `write-tests`. The other nine
+  skills (`adversarial-review`, `choose-subagent`, `create-pr`, `diagnose-bug`, `fix-bug`,
+  `rollout-compatibility`, `terse-reports`, `upgrade-dependency`, `zero-trust-architecture`) have `claude plugin eval`
   cases under [`plugin-evals/<name>/`](../plugin-evals/README.md) instead. A new skill needs one or
   the other -- `npm test` checks. Both are separate from the Tier-2 routing cases in
   `evals/cases/<skill>.json` (see [`evals/README.md`](../evals/README.md)).
