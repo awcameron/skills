@@ -2,9 +2,9 @@
 name: adversarial-review
 description: >-
   Attack a change, PR, doc, or plan for the ways it fails: test each claim it makes by running or
-  reproducing it, rank what breaks with a concrete failure scenario, then apply only the findings
-  picked. Use for "adversarial review", "poke holes in this PR before I merge", "red-team this",
-  "tear this apart", "what could go wrong", "stress-test this", or "apply 1 and 3". Not for
+  reproducing it, rank what breaks with a concrete failure scenario, then address only the
+  findings chosen. Use for "adversarial review", "poke holes in this PR before I merge",
+  "red-team this", "tear this apart", "what could go wrong", or "stress-test this". Not for
   checking against the repo's coding standards (`review-code`) or doc staleness (`doc-fact-check`).
 allowed-tools:
   [
@@ -148,8 +148,10 @@ When the user names findings ("apply 1, 2 and 5", "yes", "do the rewrite"):
    and check the test fails without the fix.
 4. Run the repo's gate from Step 0.
 5. Commit and push following the repo's conventions -- the `create-pr` skill carries the
-   mechanics (branch, commit message shape, confirmation before visible steps) -- and update the
-   PR description so it no longer claims anything the fix changed.
+   mechanics (branch, commit message shape, confirmation before visible steps) if it's installed;
+   otherwise follow the repo's own documented process (`AGENTS.md`, `CONTRIBUTING.md`) and its
+   recent git history -- and update the PR description so it no longer claims anything the fix
+   changed.
 6. **Wait for every check on the new head to finish**, deploy previews included, before
    reporting it done. A check that passed on the old head says nothing about the new one; the
    gate passing locally doesn't cover environments it doesn't run in.
