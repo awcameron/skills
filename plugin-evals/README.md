@@ -86,8 +86,19 @@ that only read or mention it, which it must not.
 
 - On macOS without the Xcode command-line tools, `git` inside the run's sandbox is the Xcode stub
   and fails, so skills that inspect git state fall back to reading files.
-- With Node installed through mise, the `node` shim fails inside the sandbox ("not a valid shim"),
-  so runs call the installed binary by its full path instead.
+- With Node installed through mise, `node` fails inside the sandbox ("not a valid shim"), so runs
+  fall back to the installed binary's full path, and `npm test` errors before reaching the test.
+  The sandbox gives each run its own `HOME`, where the shim finds no mise config, and it can't use
+  the `node/latest/bin` entry that `PATH` lists ahead of the shims. Putting the real version's
+  folder first when starting the run fixes `node`:
+
+  ```bash
+  PATH="$(mise where node)/bin:$PATH" claude plugin eval . --scaffold ...
+  ```
+
+  `npm` still fails even then: `npm test` stops with `MODULE_NOT_FOUND` for npm's own
+  `npm-cli.js`, which the sandbox apparently can't load. Runs fall back to `node --test`, so a
+  grader that needs a test run should accept that as well as `npm test`.
 - Most cases also pass without the plugin on current models -- they guard against a skill
   regressing, not prove the skill is needed. A case with `Δ` near 0 is a candidate for a harder
   fixture.
