@@ -25,6 +25,18 @@ allowed-tools:
     Bash(gh pr checks:*),
     Bash(gh pr edit:*),
     Bash(gh issue view:*),
+    Bash(npm test:*),
+    Bash(npm run:*),
+    Bash(pnpm test:*),
+    Bash(pnpm run test:*),
+    Bash(yarn test:*),
+    Bash(yarn run test:*),
+    Bash(npx vitest:*),
+    Bash(npx jest:*),
+    Bash(pytest:*),
+    Bash(python -m pytest:*),
+    Bash(go test:*),
+    Bash(cargo test:*),
   ]
 ---
 
