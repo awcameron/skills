@@ -1,0 +1,18 @@
+{
+  "skill_name": "adversarial-review",
+  "trigger": {
+    "positive": [
+      { "prompt": "provide an adversarial review", "top_k": 1 },
+      { "prompt": "poke holes in this PR before I merge it", "top_k": 1 },
+      { "prompt": "red-team this deploy workflow, what could go wrong", "top_k": 1 },
+      { "prompt": "tear this plan apart and stress-test its claims", "top_k": 2 }
+    ],
+    "negative": [
+      { "prompt": "review my changes against our coding standards", "owner": "review-code" },
+      { "prompt": "is this doc still accurate, does it still match the code", "owner": "doc-fact-check" },
+      { "prompt": "open a PR for this branch", "owner": "create-pr" },
+      { "prompt": "npm test is failing, what's causing it", "owner": "diagnose-bug" },
+      { "prompt": "fix 1 and 3 from the code review", "owner": "review-code" }
+    ]
+  }
+}

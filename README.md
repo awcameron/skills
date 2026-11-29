@@ -107,6 +107,7 @@ and how skills hand off to each other.
 | [`ts-best-practices`](skills/ts-best-practices/SKILL.md) | Writing or reviewing TypeScript/JavaScript: the judgment calls a linter can't enforce. | Code-quality lenses |
 | [`zero-trust-architecture`](skills/zero-trust-architecture/SKILL.md) | Touching auth, tenant isolation, or service-to-service calls: verify identity and ownership at every layer. | Code-quality lenses |
 | [`rollout-compatibility`](skills/rollout-compatibility/SKILL.md) | Changing a schema, API shape, or event contract that something else deploys against. | Code-quality lenses |
+| [`adversarial-review`](skills/adversarial-review/SKILL.md) | Stress-testing a change, PR, doc, or plan: proving where it fails what it claims, then fixing only the findings you pick. | Stress-testing |
 | [`diagnose-bug`](skills/diagnose-bug/SKILL.md) | Something fails, crashes, flakes, or is slow: find the confirmed root cause, evidence first, without fixing it. | The bug lifecycle |
 | [`fix-bug`](skills/fix-bug/SKILL.md) | The root cause is confirmed: fix the cause, not the symptom, and verify it. | The bug lifecycle |
 | [`write-tests`](skills/write-tests/SKILL.md) | Adding tests with the repo's own runner and conventions, and proving each new test can fail. | Test authoring |

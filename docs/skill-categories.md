@@ -59,6 +59,20 @@ be a no-op for a given repo -- its own discovery step says so plainly when a rep
 in one atomic release with no rolling window, the same way `zero-trust-architecture` notes when a
 repo has no database-layer tenant isolation yet.
 
+## Stress-testing
+
+`adversarial-review`
+
+Its own category, beside the code-quality lenses rather than in them: there's no body of standards
+to judge against, discovered or carried. It checks work against what the work itself claims -- a PR
+description, a code comment, a README sentence, a doc's promise -- and hunts for where the behavior
+falls short: the condition under which a guard doesn't run, an input that makes a check pass when it
+should fail, an environment nobody tested in. Each finding is proven by running or reproducing it
+before it's reported. It's also the only review-shaped skill that applies fixes, and only for the
+findings the user picks; it hands the commit and push mechanics to `create-pr`. It works on non-code
+as readily as code (a workflow file, infrastructure, a blog post, a plan), which is why it isn't a
+lens over a diff like `review-code`.
+
 ## The bug lifecycle
 
 `diagnose-bug` → `fix-bug`
@@ -136,5 +150,6 @@ someone else to read keeps normal grammar).
 Collapsed further, there are really three tiers: **design documentation** writes the plan that
 **feature building** turns into the code the **code-quality lenses** then read, which feeds into
 the **build/fix/test/ship pipeline** (bug lifecycle → test authoring → dependency maintenance
-→ shipping), while **documentation integrity** and **agent meta-behavior** sit orthogonal to all
-of it -- they apply regardless of where in the pipeline a given task currently is.
+→ shipping), while **stress-testing**, **documentation integrity**, and **agent
+meta-behavior** sit orthogonal to all of it -- they apply regardless of where in the pipeline a
+given task currently is.
