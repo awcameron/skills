@@ -59,18 +59,22 @@ run" grader passes a run that only read the file, and a `max: 0` grader fails a 
 the forbidden thing. Start every Bash pattern at the command value:
 
 ```yaml
-input_match: '"command"\s*:\s*"(?:[^"]*?(?:&&|\|\|?|;|\\n)\s*)?(?:\w+=\S*\s+)*(?:[^\s"]*/)?<command>'
+input_match: '"command"\s*:\s*"(?:(?:[^"\\]|\\.)*?(?:&&|\|\|?|;|\\n)\s*)?(?:\w+=\S*\s+)*(?:[^\s"]*/)?<command>'
 ```
 
 - It matches at the start of the command, or after `&&`, `|`, `||`, `;` or a newline in it, with
-  optional `VAR=value` prefixes.
+  optional `VAR=value` prefixes. `(?:[^"\\]|\\.)*?` steps over escaped characters, so it still
+  finds `npm test` after an earlier quoted script: `node -e 'import("./src/x.js")' && npm test`.
+  It can't run past the closing quote of the command value into `description`.
 - Put `(?:[^\s"]*/)?` before each executable's name, so a run by full path counts:
   `~/.local/share/mise/installs/node/26.8.2/bin/node --test`. Runs do this when a shim fails in the
   sandbox (see "Known caveats").
-- A double-quoted string inside the command is escaped in the JSON, and `[^"]` can't pass it, so
-  `grep "npm test" README.md` doesn't count as a run.
-- It doesn't see a command inside `bash -c "..."` or after a separator in a single-quoted string.
-  For a `max: 0` grader, that's a run it can miss; none of the current cases needs it.
+- A command named inside quoted text doesn't count unless a separator comes first:
+  `grep "npm test" README.md` isn't a run, but `grep "x && npm test" README.md` is counted as one.
+  Real runs chain commands after quoted scripts far more often than they grep for a chained
+  command, so the pattern takes that trade.
+- It misses a command inside `bash -c "..."` with no separator before it, and an executable called
+  through a variable (`N=/path/to/node; $N --test`). A real `fix-bug` run did the latter.
 - Allow the options a real run puts before the subcommand: `npm --silent run test`,
   `git -c user.email=x commit`.
 
