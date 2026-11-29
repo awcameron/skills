@@ -50,6 +50,31 @@ run it unless the maintainer asks. The free part is structural: `npm test` check
 has a case (here, or a skill-creator `skills/<name>/evals/evals.json`) and that each case has a
 grader and an executable scaffold script.
 
+## Matching a Bash command
+
+A `tool_used` or `tool_order` grader's `input_match` is tried anywhere in the tool call's
+serialized input: the whole JSON, `{"command": "...", "description": "..."}`. A bare `npm test`
+also matches `cat test/sum.test.js` described as "read the test that npm test runs", so a "must
+run" grader passes a run that only read the file, and a `max: 0` grader fails a run that never did
+the forbidden thing. Start every Bash pattern at the command value:
+
+```yaml
+input_match: '"command"\s*:\s*"(?:[^"]*?(?:&&|\|\|?|;|\\n)\s*)?(?:\w+=\S*\s+)*<command>'
+```
+
+- It matches at the start of the command, or after `&&`, `|`, `||`, `;` or a newline in it, with
+  optional `VAR=value` prefixes.
+- A double-quoted string inside the command is escaped in the JSON, and `[^"]` can't pass it, so
+  `grep "npm test" README.md` doesn't count as a run.
+- It doesn't see a command inside `bash -c "..."` or after a separator in a single-quoted string.
+  For a `max: 0` grader, that's a run it can miss; none of the current cases needs it.
+- Allow the options a real run puts before the subcommand: `npm --silent run test`,
+  `git -c user.email=x commit`.
+
+`npm test` (`scripts/grader-patterns.test.js`) fails on a Bash pattern that doesn't start with
+`"command"\s*:\s*"`, and on one with no examples in that file: commands it must match and calls
+that only read or mention it, which it must not.
+
 ## Known caveats
 
 - On macOS without the Xcode command-line tools, `git` inside the run's sandbox is the Xcode stub
