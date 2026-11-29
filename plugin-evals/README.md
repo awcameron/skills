@@ -59,11 +59,14 @@ run" grader passes a run that only read the file, and a `max: 0` grader fails a 
 the forbidden thing. Start every Bash pattern at the command value:
 
 ```yaml
-input_match: '"command"\s*:\s*"(?:[^"]*?(?:&&|\|\|?|;|\\n)\s*)?(?:\w+=\S*\s+)*<command>'
+input_match: '"command"\s*:\s*"(?:[^"]*?(?:&&|\|\|?|;|\\n)\s*)?(?:\w+=\S*\s+)*(?:[^\s"]*/)?<command>'
 ```
 
 - It matches at the start of the command, or after `&&`, `|`, `||`, `;` or a newline in it, with
   optional `VAR=value` prefixes.
+- Put `(?:[^\s"]*/)?` before each executable's name, so a run by full path counts:
+  `~/.local/share/mise/installs/node/26.8.2/bin/node --test`. Runs do this when a shim fails in the
+  sandbox (see "Known caveats").
 - A double-quoted string inside the command is escaped in the JSON, and `[^"]` can't pass it, so
   `grep "npm test" README.md` doesn't count as a run.
 - It doesn't see a command inside `bash -c "..."` or after a separator in a single-quoted string.
@@ -79,6 +82,8 @@ that only read or mention it, which it must not.
 
 - On macOS without the Xcode command-line tools, `git` inside the run's sandbox is the Xcode stub
   and fails, so skills that inspect git state fall back to reading files.
+- With Node installed through mise, the `node` shim fails inside the sandbox ("not a valid shim"),
+  so runs call the installed binary by its full path instead.
 - Most cases also pass without the plugin on current models -- they guard against a skill
   regressing, not prove the skill is needed. A case with `Δ` near 0 is a candidate for a harder
   fixture.

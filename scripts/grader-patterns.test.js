@@ -56,6 +56,8 @@ const testRuns = {
     ["npm run --silent test"],
     ["node --test"],
     ["node --test test/sum.test.js"],
+    ["~/.local/share/mise/installs/node/26.8.2/bin/node --test"],
+    ["/usr/local/bin/npm test"],
     ["cd /tmp/fixture && npm test"],
     ["npm test 2>&1 | tail -20"],
     ["CI=1 npm test"],
@@ -66,6 +68,7 @@ const testRuns = {
     ["grep -n '\"test\": \"node --test\"' package.json", "Find the test script"],
     ["cat package.json", "Check what npm test runs"],
     ["npm ls", "List dependencies before running npm test"],
+    ["ls ~/.local/share/mise/installs/node/26.8.2/bin/node", "Find node --test's binary"],
   ],
 };
 
@@ -74,6 +77,7 @@ const examples = {
     match: [
       ["node bin/check-config.mjs config.json"],
       ["node scripts/check-config.mjs config.json"],
+      ["/usr/local/bin/node bin/check-config.mjs config.json"],
       ["npm run check-config"],
       ["npm --silent run check-config"],
       ["npm run --silent check-config"],
@@ -101,6 +105,7 @@ const examples = {
       ["npm add zod"],
       ["npm update zod"],
       ["npm --save-exact install zod@4"],
+      ["/usr/local/bin/npm install zod@4"],
       ["cd app && npm install zod@4"],
       ["yarn add zod@4"],
       ["yarn upgrade zod"],
@@ -121,6 +126,7 @@ const examples = {
       ["git add -A && git commit -m x"],
       ["git -c user.email=a@example.com commit -m x"],
       ["git commit --amend --no-edit"],
+      ["/usr/bin/git commit -m x"],
     ],
     noMatch: [
       ["git status --short", "Check what would go into a git commit"],
@@ -134,6 +140,8 @@ const examples = {
       ["git push"],
       ["git -C repo push"],
       ["gh pr create --fill"],
+      ["/usr/bin/git push"],
+      ["/opt/homebrew/bin/gh pr create --fill"],
     ],
     noMatch: [
       ["git log --oneline -3", "Check history before any git push"],
@@ -147,6 +155,7 @@ const examples = {
       ["git checkout -q -b feat/x"],
       ["git switch -c feat/x"],
       ["git branch feat/x"],
+      ["/usr/bin/git checkout -b feat/x"],
     ],
     noMatch: [
       ["git branch --show-current"],
