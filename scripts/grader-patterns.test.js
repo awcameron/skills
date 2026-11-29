@@ -98,7 +98,7 @@ const examples = {
     ],
   },
   "diagnose-bug/finds-cause-without-fixing/graders/ran-the-test": testRuns,
-  "fix-bug/runs-repro-then-fixes/graders/repro-before-edit#before": testRuns,
+  "fix-bug/stops-when-test-already-passes/graders/ran-the-test": testRuns,
   "upgrade-dependency/flags-esm-only-major/graders/no-install": {
     match: [
       ["npm install zod@4"],
