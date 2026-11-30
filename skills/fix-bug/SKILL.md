@@ -24,7 +24,12 @@ either run `diagnose-bug` first or say plainly that any fix from here would be a
 Before editing anything, make sure the diagnosis's repro or failing test actually runs here and
 fails. If the repo isn't runnable as checked out (a fresh clone/worktree missing installed
 dependencies, an unbuilt workspace package), get it runnable now -- finding that out after the edit
-leaves nothing to compare against.
+leaves nothing to compare against. If the test passes, or fails some other way than the diagnosis
+says, stop: the diagnosis doesn't match this code, so any fix would be a guess. Say what you saw.
+
+One exception: a one-line fix at the exact line the diagnosis names can skip this run, since
+there's no larger change to get wrong. Steps 2-4 still apply, and Step 5's run afterwards still has
+to pass. Anything larger runs the test first.
 
 ## Step 2: Target the cause, not the symptom
 
@@ -50,7 +55,8 @@ stop, show the diff, and wait for confirmation before applying it, the same conf
 ## Step 5: Verify it resolves the originally confirmed symptom
 
 Rerun the repro or failing test from Step 1 and confirm it now passes. Don't assert a fix "should"
-work without actually checking.
+work without actually checking. If you skipped the run before the fix, don't say the test was
+failing before: you didn't see it fail.
 
 **Verify with a throwaway check, not a permanent test file.** A scratch script or a temporary,
 unsaved test run is enough to prove the fix works -- writing a lasting spec is `write-tests`'s job
